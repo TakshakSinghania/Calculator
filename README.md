@@ -12,7 +12,7 @@
 ## 🌐 Live Web Demo
 
 You can access and run the calculator directly in your browser:
-- **Live Demo Link**: [https://takshaksinghania.github.io/calculator/](https://takshaksinghania.github.io/calculator/)
+- **Live Demo Link**: [https://takshaksinghania.github.io/Calculator/](https://takshaksinghania.github.io/Calculator/)
 
 ---
 
@@ -65,17 +65,17 @@ You can access and run the calculator directly in your browser:
 
 ### Online Access
 Run the app instantly without any installation:
-👉 **[https://takshaksinghania.github.io/calculator/](https://takshaksinghania.github.io/calculator/)**
+👉 **[https://takshaksinghania.github.io/Calculator/](https://takshaksinghania.github.io/Calculator/)**
 
 ### Local Setup
 No build steps or dependencies required! Simply clone or download the repo and open `index.html` in any web browser.
 
 ```bash
 # Clone the repository
-git clone https://github.com/TakshakSinghania/calculator.git
+git clone https://github.com/TakshakSinghania/Calculator.git
 
 # Open the directory
-cd calculator
+cd Calculator
 
 # Open index.html directly in your browser
 ```
