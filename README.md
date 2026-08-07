@@ -9,10 +9,10 @@
 
 ---
 
-## 🌐 Localhost Link
+## 🌐 Live Web Demo
 
-Access the web application server running locally:
-- **Localhost Link**: [http://localhost:8080/](http://localhost:8080/)
+You can access and run the calculator directly in your browser:
+- **Live Demo Link**: [https://takshaksinghania.github.io/calculator/](https://takshaksinghania.github.io/calculator/)
 
 ---
 
@@ -63,6 +63,10 @@ Access the web application server running locally:
 
 ## 🚀 Getting Started
 
+### Online Access
+Run the app instantly without any installation:
+👉 **[https://takshaksinghania.github.io/calculator/](https://takshaksinghania.github.io/calculator/)**
+
 ### Local Setup
 No build steps or dependencies required! Simply clone or download the repo and open `index.html` in any web browser.
 
@@ -73,10 +77,8 @@ git clone https://github.com/TakshakSinghania/calculator.git
 # Open the directory
 cd calculator
 
-# Open index.html directly or serve locally
+# Open index.html directly in your browser
 ```
-
-Or serve locally at [http://localhost:8080/](http://localhost:8080/).
 
 ---
 
