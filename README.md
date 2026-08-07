@@ -12,7 +12,7 @@
 ## 🌐 Localhost Link
 
 Access the web application server running locally:
-- **Localhost Link**: `http://localhost:8080/`
+- **Localhost Link**: [http://localhost:8080/](http://localhost:8080/)
 
 ---
 
@@ -76,7 +76,7 @@ cd calculator
 # Open index.html directly or serve locally
 ```
 
-Or serve locally at `http://localhost:8080/`.
+Or serve locally at [http://localhost:8080/](http://localhost:8080/).
 
 ---
 
