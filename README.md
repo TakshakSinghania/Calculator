@@ -9,6 +9,13 @@
 
 ---
 
+## 🌐 Localhost Link
+
+Access the web application server running locally:
+- **Localhost Link**: `http://localhost:8080/`
+
+---
+
 ## ✨ Features & Modes
 
 ### 1. 🔢 Standard Mode
@@ -61,7 +68,7 @@ No build steps or dependencies required! Simply clone or download the repo and o
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/calculator.git
+git clone https://github.com/TakshakSinghania/calculator.git
 
 # Open the directory
 cd calculator
@@ -69,13 +76,7 @@ cd calculator
 # Open index.html directly or serve locally
 ```
 
-Or serve locally with any HTTP server:
-```bash
-# Using Python
-python -m http.server 8080
-
-# Or view at http://localhost:8080/
-```
+Or serve locally at `http://localhost:8080/`.
 
 ---
 
