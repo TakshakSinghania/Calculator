@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="OmniCalc — Advanced Web App Calculator with Standard, Scientific, Programmer, Unit Converter, and Function Grapher modes."
+    />
+    <title>OmniCalc · Web Application Calculator</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Skip to Content for Accessibility -->
+    <a class="skip-link" href="#mainDisplay">Skip to content</a>
+
+    <!-- Animated Cyber Grid Ambient Background -->
+    <div class="bg-blobs" aria-hidden="true">
+      <div class="bg-grid-overlay"></div>
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Application Shell -->
+    <div class="app-wrapper">
+      <!-- Header Bar -->
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-icon">∑</div>
+          <span>Omni<span class="brand-accent">Calc</span></span>
+        </div>
+
+        <div class="header-controls">
+          <button
+            class="icon-btn"
+            id="soundToggle"
+            title="Toggle Sound Effects"
+            aria-label="Toggle Sound Effects"
+          >
+            <span id="soundIcon">🔊</span>
+          </button>
+
+          <button
+            class="icon-btn"
+            id="themeToggle"
+            title="Toggle Light/Dark Theme"
+            aria-label="Toggle Theme"
+          >
+            <span id="themeIcon">🌙</span>
+          </button>
+
+          <button
+            class="icon-btn"
+            id="shortcutToggle"
+            title="Keyboard Shortcuts"
+            aria-label="Keyboard Shortcuts"
+          >
+            ⌨️
+          </button>
+
+          <button
+            class="icon-btn"
+            id="historyToggle"
+            title="View History Drawer"
+            aria-label="View History"
+          >
+            🕒
+          </button>
+        </div>
+      </header>
+
+      <!-- Navigation Mode Tabs -->
+      <nav class="nav-modes" aria-label="Calculator Modes">
+        <button class="mode-tab active" data-mode="standard">
+          <span>🔢</span> Standard
+        </button>
+        <button class="mode-tab" data-mode="scientific">
+          <span>🧪</span> Scientific
+        </button>
+        <button class="mode-tab" data-mode="programmer">
+          <span>💻</span> Programmer
+        </button>
+        <button class="mode-tab" data-mode="converter">
+          <span>🔄</span> Converter
+        </button>
+        <button class="mode-tab" data-mode="grapher">
+          <span>📈</span> Grapher
+        </button>
+      </nav>
+
+      <!-- Main Calculator Container -->
+      <main class="calculator-chassis">
+        <!-- Display Box (Shared for Standard, Scientific, Programmer) -->
+        <div class="display-container" id="displayBox">
+          <div class="display-meta">
+            <div class="memory-indicator" id="memoryBadge">M</div>
+            <button class="angle-indicator" id="angleBadge">DEG</button>
+          </div>
+          <div class="display-expression" id="displayExpression"></div>
+          <div class="display-main" id="mainDisplay" tabIndex="0" aria-label="Calculator result display">
+            0
+          </div>
+        </div>
+
+        <!-- Mode 1: Standard Keypad -->
+        <div class="keypad keypad-standard" id="modeStandard">
+          <!-- Memory Bar -->
+          <div class="memory-row">
+            <button class="calc-btn btn-memory" data-action="mc">MC</button>
+            <button class="calc-btn btn-memory" data-action="mr">MR</button>
+            <button class="calc-btn btn-memory" data-action="m-plus">M+</button>
+            <button class="calc-btn btn-memory" data-action="m-minus">M-</button>
+            <button class="calc-btn btn-memory" data-action="ms">MS</button>
+          </div>
+
+          <button class="calc-btn btn-func" data-action="percent">%</button>
+          <button class="calc-btn btn-clear" data-action="ce">CE</button>
+          <button class="calc-btn btn-clear" data-action="clear">C</button>
+          <button class="calc-btn btn-clear" data-action="backspace">⌫</button>
+
+          <button class="calc-btn btn-func" data-action="reciprocal">1/x</button>
+          <button class="calc-btn btn-func" data-action="square">x²</button>
+          <button class="calc-btn btn-func" data-action="sqrt">√x</button>
+          <button class="calc-btn btn-op" data-action="divide">÷</button>
+
+          <button class="calc-btn" data-digit="7">7</button>
+          <button class="calc-btn" data-digit="8">8</button>
+          <button class="calc-btn" data-digit="9">9</button>
+          <button class="calc-btn btn-op" data-action="multiply">×</button>
+
+          <button class="calc-btn" data-digit="4">4</button>
+          <button class="calc-btn" data-digit="5">5</button>
+          <button class="calc-btn" data-digit="6">6</button>
+          <button class="calc-btn btn-op" data-action="subtract">-</button>
+
+          <button class="calc-btn" data-digit="1">1</button>
+          <button class="calc-btn" data-digit="2">2</button>
+          <button class="calc-btn" data-digit="3">3</button>
+          <button class="calc-btn btn-op" data-action="add">+</button>
+
+          <button class="calc-btn btn-func" data-action="negate">±</button>
+          <button class="calc-btn" data-digit="0">0</button>
+          <button class="calc-btn" data-action="decimal">.</button>
+          <button class="calc-btn btn-equals" data-action="equals">=</button>
+        </div>
+
+        <!-- Mode 2: Scientific Keypad -->
+        <div class="keypad keypad-scientific" id="modeScientific" style="display: none;">
+          <div class="memory-row">
+            <button class="calc-btn btn-memory" data-action="mc">MC</button>
+            <button class="calc-btn btn-memory" data-action="mr">MR</button>
+            <button class="calc-btn btn-memory" data-action="m-plus">M+</button>
+            <button class="calc-btn btn-memory" data-action="m-minus">M-</button>
+            <button class="calc-btn btn-memory" data-action="ms">MS</button>
+          </div>
+
+          <button class="calc-btn btn-func" id="btn2nd" data-action="toggle-2nd">2nd</button>
+          <button class="calc-btn btn-func" data-action="toggle-deg">DEG</button>
+          <button class="calc-btn btn-func sci-fn" data-fn="sin" data-fn2="asin">sin</button>
+          <button class="calc-btn btn-func sci-fn" data-fn="cos" data-fn2="acos">cos</button>
+          <button class="calc-btn btn-func sci-fn" data-fn="tan" data-fn2="atan">tan</button>
+
+          <button class="calc-btn btn-func sci-fn" data-fn="power" data-fn2="root_y">x^y</button>
+          <button class="calc-btn btn-func sci-fn" data-fn="pow10" data-fn2="pow2">10^x</button>
+          <button class="calc-btn btn-func sci-fn" data-fn="log" data-fn2="log2">log</button>
+          <button class="calc-btn btn-func sci-fn" data-fn="ln" data-fn2="exp_e">ln</button>
+          <button class="calc-btn btn-func" data-action="sqrt">√x</button>
+
+          <button class="calc-btn btn-func" data-action="fact">n!</button>
+          <button class="calc-btn btn-func" data-action="paren-open">(</button>
+          <button class="calc-btn btn-func" data-action="paren-close">)</button>
+          <button class="calc-btn btn-func" data-action="const-pi">π</button>
+          <button class="calc-btn btn-func" data-action="const-e">e</button>
+
+          <button class="calc-btn btn-clear" data-action="clear">C</button>
+          <button class="calc-btn btn-clear" data-action="backspace">⌫</button>
+          <button class="calc-btn btn-func" data-action="percent">%</button>
+          <button class="calc-btn btn-func" data-action="negate">±</button>
+          <button class="calc-btn btn-op" data-action="divide">÷</button>
+
+          <button class="calc-btn" data-digit="7">7</button>
+          <button class="calc-btn" data-digit="8">8</button>
+          <button class="calc-btn" data-digit="9">9</button>
+          <button class="calc-btn btn-op" data-action="multiply">×</button>
+          <button class="calc-btn btn-func" data-action="square">x²</button>
+
+          <button class="calc-btn" data-digit="4">4</button>
+          <button class="calc-btn" data-digit="5">5</button>
+          <button class="calc-btn" data-digit="6">6</button>
+          <button class="calc-btn btn-op" data-action="subtract">-</button>
+          <button class="calc-btn btn-func" data-action="reciprocal">1/x</button>
+
+          <button class="calc-btn" data-digit="1">1</button>
+          <button class="calc-btn" data-digit="2">2</button>
+          <button class="calc-btn" data-digit="3">3</button>
+          <button class="calc-btn btn-op" data-action="add">+</button>
+          <button class="calc-btn btn-func" data-action="abs">|x|</button>
+
+          <button class="calc-btn" data-digit="0">0</button>
+          <button class="calc-btn" data-action="decimal">.</button>
+          <button class="calc-btn btn-equals" data-action="equals" style="grid-column: span 3;">=</button>
+        </div>
+
+        <!-- Mode 3: Programmer Panel -->
+        <div class="programmer-panel" id="modeProgrammer" style="display: none;">
+          <!-- Number Base Card Grid -->
+          <div class="base-selector-grid">
+            <div class="base-card" data-base="HEX">
+              <span class="base-card-label">HEX</span>
+              <span class="base-card-val" id="valHEX">0</span>
+            </div>
+            <div class="base-card active" data-base="DEC">
+              <span class="base-card-label">DEC</span>
+              <span class="base-card-val" id="valDEC">0</span>
+            </div>
+            <div class="base-card" data-base="OCT">
+              <span class="base-card-label">OCT</span>
+              <span class="base-card-val" id="valOCT">0</span>
+            </div>
+            <div class="base-card" data-base="BIN">
+              <span class="base-card-label">BIN</span>
+              <span class="base-card-val" id="valBIN">0</span>
+            </div>
+          </div>
+
+          <!-- Bit Length Controls -->
+          <div class="word-size-bar">
+            <button class="word-btn active" data-word="64">64-bit (QWORD)</button>
+            <button class="word-btn" data-word="32">32-bit (DWORD)</button>
+            <button class="word-btn" data-word="16">16-bit (WORD)</button>
+            <button class="word-btn" data-word="8">8-bit (BYTE)</button>
+          </div>
+
+          <!-- Interactive Bit Toggle Grid -->
+          <div class="bit-grid-container" id="bitGrid"></div>
+
+          <!-- Programmer Keypad -->
+          <div class="keypad keypad-programmer">
+            <button class="calc-btn hex-key" data-hex="A">A</button>
+            <button class="calc-btn hex-key" data-hex="B">B</button>
+            <button class="calc-btn btn-func" data-prog="AND">AND</button>
+            <button class="calc-btn btn-func" data-prog="OR">OR</button>
+            <button class="calc-btn btn-clear" data-action="clear">C</button>
+            <button class="calc-btn btn-clear" data-action="backspace">⌫</button>
+
+            <button class="calc-btn hex-key" data-hex="C">C</button>
+            <button class="calc-btn hex-key" data-hex="D">D</button>
+            <button class="calc-btn btn-func" data-prog="XOR">XOR</button>
+            <button class="calc-btn btn-func" data-prog="NOT">NOT</button>
+            <button class="calc-btn btn-func" data-action="paren-open">(</button>
+            <button class="calc-btn btn-func" data-action="paren-close">)</button>
+
+            <button class="calc-btn hex-key" data-hex="E">E</button>
+            <button class="calc-btn hex-key" data-hex="F">F</button>
+            <button class="calc-btn btn-func" data-prog="LSH">LSH</button>
+            <button class="calc-btn btn-func" data-prog="RSH">RSH</button>
+            <button class="calc-btn btn-op" data-action="divide">÷</button>
+            <button class="calc-btn btn-op" data-action="multiply">×</button>
+
+            <button class="calc-btn prog-digit" data-digit="7">7</button>
+            <button class="calc-btn prog-digit" data-digit="8">8</button>
+            <button class="calc-btn prog-digit" data-digit="9">9</button>
+            <button class="calc-btn btn-op" data-action="subtract">-</button>
+            <button class="calc-btn prog-digit" data-digit="4">4</button>
+            <button class="calc-btn prog-digit" data-digit="5">5</button>
+
+            <button class="calc-btn prog-digit" data-digit="6">6</button>
+            <button class="calc-btn btn-op" data-action="add">+</button>
+            <button class="calc-btn prog-digit" data-digit="1">1</button>
+            <button class="calc-btn prog-digit" data-digit="2">2</button>
+            <button class="calc-btn prog-digit" data-digit="3">3</button>
+            <button class="calc-btn prog-digit" data-digit="0">0</button>
+
+            <button class="calc-btn btn-equals" data-action="equals" style="grid-column: span 6;">=</button>
+          </div>
+        </div>
+
+        <!-- Mode 4: Unit Converter Panel -->
+        <div class="converter-panel" id="modeConverter" style="display: none;">
+          <div class="conv-group">
+            <label class="conv-label" for="convCategory">Category</label>
+            <select class="select-custom" id="convCategory">
+              <option value="length">📏 Length</option>
+              <option value="weight">⚖️ Weight / Mass</option>
+              <option value="temperature">🌡️ Temperature</option>
+              <option value="area">🗺️ Area</option>
+              <option value="speed">🚀 Speed</option>
+              <option value="data">💾 Data Storage</option>
+            </select>
+          </div>
+
+          <div class="converter-controls">
+            <div class="conv-group">
+              <label class="conv-label" for="convInputVal">From</label>
+              <input type="number" class="input-custom" id="convInputVal" value="1" step="any" />
+              <select class="select-custom" id="convFromUnit"></select>
+            </div>
+
+            <div class="conv-swap-row">
+              <button class="swap-btn" id="convSwap" title="Swap Units">⇄</button>
+            </div>
+
+            <div class="conv-group">
+              <label class="conv-label" for="convOutputVal">To</label>
+              <input type="number" class="input-custom" id="convOutputVal" value="0" readonly />
+              <select class="select-custom" id="convToUnit"></select>
+            </div>
+          </div>
+
+          <div class="conv-formula" id="convFormulaText">
+            1 Meter = 100 Centimeters
+          </div>
+        </div>
+
+        <!-- Mode 5: Function Grapher Panel -->
+        <div class="grapher-panel" id="modeGrapher" style="display: none;">
+          <div class="grapher-controls">
+            <div class="graph-input-wrap">
+              <span class="graph-prefix">y =</span>
+              <input
+                type="text"
+                class="graph-input"
+                id="graphExpression"
+                value="sin(x)"
+                placeholder="e.g. sin(x), x^2 - 4, cos(x)*2"
+              />
+            </div>
+
+            <select class="select-custom" id="graphPreset" style="width: auto;">
+              <option value="">Presets...</option>
+              <option value="sin(x)">sin(x)</option>
+              <option value="cos(x)">cos(x)</option>
+              <option value="x^2 - 4">x² - 4</option>
+              <option value="x^3 - 3*x">x³ - 3x</option>
+              <option value="1/x">1/x</option>
+            </select>
+
+            <button class="calc-btn btn-op" id="graphReset" style="width: auto; padding: 0 18px; height: 44px; font-size: 0.95rem;">Reset View</button>
+          </div>
+
+          <div class="canvas-container">
+            <canvas id="graphCanvas"></canvas>
+            <div class="graph-coord-overlay" id="graphCoords">X: 0.00 | Y: 0.00</div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- History Slide-over Drawer -->
+    <aside class="history-drawer" id="historyDrawer" aria-label="Calculation History">
+      <div class="drawer-header">
+        <span class="drawer-title">🕒 Calculation History</span>
+        <button class="icon-btn" id="historyClose" aria-label="Close history">✕</button>
+      </div>
+
+      <div class="history-list" id="historyList">
+        <div class="history-empty">No calculations yet.</div>
+      </div>
+
+      <div class="drawer-footer">
+        <button class="calc-btn btn-clear" id="historyClear" style="flex: 1; font-size: 0.9rem; height: 44px;">Clear All</button>
+        <button class="calc-btn btn-op" id="historyExport" style="flex: 1; font-size: 0.9rem; height: 44px;">Export CSV</button>
+      </div>
+    </aside>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div class="modal-overlay" id="shortcutModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>⌨️ Keyboard Shortcuts</h3>
+          <button class="icon-btn" id="modalClose">✕</button>
+        </div>
+        <div class="shortcut-grid">
+          <div class="shortcut-item"><span>Numbers</span> <kbd>0 - 9</kbd></div>
+          <div class="shortcut-item"><span>Decimal</span> <kbd>.</kbd></div>
+          <div class="shortcut-item"><span>Addition</span> <kbd>+</kbd></div>
+          <div class="shortcut-item"><span>Subtraction</span> <kbd>-</kbd></div>
+          <div class="shortcut-item"><span>Multiplication</span> <kbd>*</kbd></div>
+          <div class="shortcut-item"><span>Division</span> <kbd>/</kbd></div>
+          <div class="shortcut-item"><span>Calculate</span> <kbd>Enter</kbd> or <kbd>=</kbd></div>
+          <div class="shortcut-item"><span>Clear Display</span> <kbd>Escape</kbd> or <kbd>C</kbd></div>
+          <div class="shortcut-item"><span>Backspace</span> <kbd>Backspace</kbd></div>
+          <div class="shortcut-item"><span>Parentheses</span> <kbd>(</kbd> <kbd>)</kbd></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Overlay -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Script Implementation -->
+    <script src="script.js"></script>
+  </body>
+</html>
