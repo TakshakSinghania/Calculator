@@ -320,11 +320,12 @@
         break;
 
       case 'paren-open':
-        if (state.currentInput === '0' || state.isEvaluated) state.expression += '(';
-        else {
-          state.expression += state.currentInput + ' × (';
-          state.currentInput = '0';
-        }
+        if (state.isEvaluated) {
+          state.expression = '(';
+          state.isEvaluated = false;
+        } else if (state.currentInput === '0' && !state.expression.endsWith(')')) state.expression += '(';
+        else state.expression = takeInput() + ' × (';
+        state.currentInput = '0';
         break;
 
       case 'paren-close':
