@@ -328,7 +328,9 @@
         break;
 
       case 'paren-close':
-        state.expression += state.currentInput + ')';
+        // Ignore a closing bracket that has nothing to close
+        if (state.isEvaluated || state.expression.split('(').length <= state.expression.split(')').length) break;
+        state.expression = takeInput() + ')';
         state.currentInput = '0';
         break;
 
@@ -392,15 +394,18 @@
     }
   }
 
+  // The expression so far, including the number on the display
+  function takeInput() {
+    if (state.isEvaluated) return state.currentInput;
+    if (!state.expression.endsWith(')')) return state.expression + state.currentInput;
+    // After a closing bracket, 0 means that nothing has been typed yet
+    return state.currentInput === '0' ? state.expression : state.expression + ' × ' + state.currentInput;
+  }
+
   function appendOperator(op) {
-    if (state.isEvaluated) {
-      state.expression = state.currentInput + ' ' + op + ' ';
-      state.isEvaluated = false;
-      state.currentInput = '0';
-    } else {
-      state.expression += state.currentInput + ' ' + op + ' ';
-      state.currentInput = '0';
-    }
+    state.expression = takeInput() + ' ' + op + ' ';
+    state.isEvaluated = false;
+    state.currentInput = '0';
   }
 
   function applyUnaryMath(func, fnLabel) {
@@ -415,7 +420,7 @@
   }
 
   function evaluateCurrent() {
-    let fullExpr = state.expression + state.currentInput;
+    let fullExpr = takeInput();
     if (!fullExpr.trim()) return;
 
     const res = MathEngine.evaluate(fullExpr, state.angleUnit);
