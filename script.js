@@ -925,7 +925,7 @@
       btn.addEventListener('click', () => {
         const digit = btn.dataset.digit;
         const action = btn.dataset.action;
-        const fn = btn.dataset.fn;
+        const fn = (state.is2ndActive && btn.dataset.fn2) || btn.dataset.fn;
         const prog = btn.dataset.prog;
 
         if (digit !== undefined) handleDigit(digit);
