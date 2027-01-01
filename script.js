@@ -116,13 +116,14 @@
         const radToDeg = (val) => (angleMode === 'DEG' ? (val * 180) / Math.PI : val);
 
         // Replace custom mathematical functions
-        sanitize = sanitize.replace(/sin\(([^)]+)\)/g, (_, arg) => `Math.sin(${degToRad(eval(arg))})`);
-        sanitize = sanitize.replace(/cos\(([^)]+)\)/g, (_, arg) => `Math.cos(${degToRad(eval(arg))})`);
-        sanitize = sanitize.replace(/tan\(([^)]+)\)/g, (_, arg) => `Math.tan(${degToRad(eval(arg))})`);
-
+        // Inverse functions go first, because "asin(" also contains "sin("
         sanitize = sanitize.replace(/asin\(([^)]+)\)/g, (_, arg) => `${radToDeg(Math.asin(eval(arg)))}`);
         sanitize = sanitize.replace(/acos\(([^)]+)\)/g, (_, arg) => `${radToDeg(Math.acos(eval(arg)))}`);
         sanitize = sanitize.replace(/atan\(([^)]+)\)/g, (_, arg) => `${radToDeg(Math.atan(eval(arg)))}`);
+
+        sanitize = sanitize.replace(/sin\(([^)]+)\)/g, (_, arg) => `Math.sin(${degToRad(eval(arg))})`);
+        sanitize = sanitize.replace(/cos\(([^)]+)\)/g, (_, arg) => `Math.cos(${degToRad(eval(arg))})`);
+        sanitize = sanitize.replace(/tan\(([^)]+)\)/g, (_, arg) => `Math.tan(${degToRad(eval(arg))})`);
 
         sanitize = sanitize.replace(/log\(([^)]+)\)/g, (_, arg) => `Math.log10(${arg})`);
         sanitize = sanitize.replace(/ln\(([^)]+)\)/g, (_, arg) => `Math.log(${arg})`);
