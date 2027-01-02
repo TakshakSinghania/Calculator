@@ -210,7 +210,7 @@
   /* ==========================================================================
      5. CALCULATOR INPUT LOGIC
      ========================================================================== */
-  function updateDisplay() {
+  function drawDisplay() {
     elements.displayExpression.textContent = state.expression;
     elements.mainDisplay.textContent = state.currentInput;
 
@@ -221,7 +221,10 @@
 
     if (state.memory !== 0) elements.memoryBadge.classList.add('active');
     else elements.memoryBadge.classList.remove('active');
+  }
 
+  function updateDisplay() {
+    drawDisplay();
     if (state.mode === 'programmer') updateProgrammerBases();
   }
 
@@ -503,7 +506,7 @@
     if (state.progBase === 'DEC') state.currentInput = elements.valDEC.textContent;
     if (state.progBase === 'OCT') state.currentInput = elements.valOCT.textContent;
     if (state.progBase === 'BIN') state.currentInput = elements.valBIN.textContent;
-    updateDisplay();
+    drawDisplay();
   }
 
   function updateProgrammerBases() {
